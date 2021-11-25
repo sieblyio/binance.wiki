@@ -15,3 +15,7 @@ One way is to subscribe to the reconecting and reconnected events of the ws clie
 https://github.com/tiagosiebler/binance/blob/master/src/websocket-client.ts#L89
 
 # Timestamp is 1000ms ahead of server time
+The connector has a "time sync" mechanism that attempts to estimate drift (latency in requests) and tries to offset the timestamp for signed requested. In some environments, one unusually slow request can offset this too far. 
+
+You can try to set `disableTimeSync: false` in the REST Client constructor if you want to try running with this mechanism disabled:
+https://github.com/tiagosiebler/binance/blob/4a41148efd97dfe5541509885a56d31b97469b05/src/util/requestUtils.ts#L22
